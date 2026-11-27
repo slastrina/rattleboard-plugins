@@ -1,0 +1,17 @@
+{
+  "name": "Launch Watch",
+  "summary": "The next rocket launch, its local launch window and current status.",
+  "author": {
+    "name": "Samuel Lastrina",
+    "github": "slastrina"
+  },
+  "tags": [
+    "space"
+  ],
+  "version": "1.0.0",
+  "license": "MIT",
+  "needsSecrets": false,
+  "minAppVersion": "0.8.0",
+  "updated": "2026-11-27",
+  "homepage": "https://thespacedevs.com/llapi"
+}

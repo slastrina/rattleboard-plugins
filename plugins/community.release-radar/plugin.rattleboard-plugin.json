@@ -1,0 +1,29 @@
+{
+  "format": 1,
+  "id": "community.release-radar",
+  "name": "Release Radar",
+  "description": "The latest releases for up to five public GitHub repositories.",
+  "kind": "script",
+  "script": "script.js",
+  "hosts": [
+    "api.github.com"
+  ],
+  "every": "1h",
+  "dwell": "40s",
+  "settings": [
+    {
+      "key": "repos",
+      "label": "Public repositories (one owner/repo per line)",
+      "type": "lines",
+      "default": [
+        "slastrina/rattleboard"
+      ]
+    },
+    {
+      "key": "notify",
+      "label": "Pop up when a tracked project ships",
+      "type": "toggle",
+      "default": false
+    }
+  ]
+}

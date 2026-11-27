@@ -1,0 +1,29 @@
+{
+  "format": 1,
+  "id": "community.tiny-aquarium",
+  "name": "Tiny Aquarium",
+  "description": "An offline aquarium with swimming fish, rising bubbles and a rare visitor.",
+  "kind": "script",
+  "script": "script.js",
+  "hosts": [],
+  "every": "10s",
+  "dwell": "1m",
+  "settings": [
+    {
+      "key": "theme",
+      "label": "Tank colours",
+      "type": "select",
+      "default": "reef",
+      "options": [
+        {
+          "value": "reef",
+          "label": "Coral reef"
+        },
+        {
+          "value": "lagoon",
+          "label": "Blue lagoon"
+        }
+      ]
+    }
+  ]
+}

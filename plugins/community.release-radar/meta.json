@@ -1,0 +1,17 @@
+{
+  "name": "Release Radar",
+  "summary": "The latest releases for up to five public GitHub repositories.",
+  "author": {
+    "name": "Samuel Lastrina",
+    "github": "slastrina"
+  },
+  "tags": [
+    "tech"
+  ],
+  "version": "1.0.0",
+  "license": "MIT",
+  "needsSecrets": false,
+  "minAppVersion": "0.10.7",
+  "updated": "2026-11-27",
+  "homepage": "https://docs.github.com/en/rest/releases/releases"
+}

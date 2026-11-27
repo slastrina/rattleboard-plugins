@@ -1,0 +1,81 @@
+{
+  "format": 1,
+  "id": "community.bin-night",
+  "name": "Bin Night",
+  "description": "An offline reminder for weekly and alternating bin collections.",
+  "kind": "script",
+  "script": "script.js",
+  "hosts": [],
+  "every": "30m",
+  "dwell": "30s",
+  "settings": [
+    {
+      "key": "day",
+      "label": "Collection day",
+      "type": "select",
+      "default": "4",
+      "options": [
+        {
+          "value": "0",
+          "label": "Sunday"
+        },
+        {
+          "value": "1",
+          "label": "Monday"
+        },
+        {
+          "value": "2",
+          "label": "Tuesday"
+        },
+        {
+          "value": "3",
+          "label": "Wednesday"
+        },
+        {
+          "value": "4",
+          "label": "Thursday"
+        },
+        {
+          "value": "5",
+          "label": "Friday"
+        },
+        {
+          "value": "6",
+          "label": "Saturday"
+        }
+      ]
+    },
+    {
+      "key": "recycling",
+      "label": "A known recycling collection date (optional)",
+      "type": "date",
+      "default": ""
+    },
+    {
+      "key": "organics",
+      "label": "Organics collection",
+      "type": "select",
+      "default": "off",
+      "options": [
+        {
+          "value": "off",
+          "label": "Off"
+        },
+        {
+          "value": "weekly",
+          "label": "Every week"
+        },
+        {
+          "value": "alternate",
+          "label": "Weeks without recycling"
+        }
+      ]
+    },
+    {
+      "key": "reminder",
+      "label": "Pop up the evening before collection",
+      "type": "toggle",
+      "default": false
+    }
+  ]
+}

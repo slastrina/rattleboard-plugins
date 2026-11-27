@@ -1,8 +1,52 @@
 {
   "format": 1,
-  "generated": "2026-10-22T00:00:00Z",
+  "generated": "2026-11-27T00:00:00Z",
   "repo": "https://github.com/slastrina/rattleboard-plugins",
   "plugins": [
+    {
+      "id": "community.afl-matchday",
+      "name": "AFL Matchday",
+      "summary": "Your AFL team’s next fixture and match-day scores from Squiggle.",
+      "author": {
+        "name": "Samuel Lastrina",
+        "github": "slastrina"
+      },
+      "tags": [
+        "sport"
+      ],
+      "version": "1.0.0",
+      "license": "MIT",
+      "homepage": "https://api.squiggle.com.au/",
+      "kind": "json",
+      "needsSecrets": false,
+      "minAppVersion": "0.7.0",
+      "settings": [
+        {
+          "key": "team",
+          "label": "Team",
+          "type": "select"
+        },
+        {
+          "key": "season",
+          "label": "Season year",
+          "type": "number"
+        },
+        {
+          "key": "colour",
+          "label": "Scoreboard accent",
+          "type": "select"
+        }
+      ],
+      "secrets": [],
+      "hosts": [
+        "api.squiggle.com.au"
+      ],
+      "manifestUrl": "https://raw.githubusercontent.com/slastrina/rattleboard-plugins/main/plugins/community.afl-matchday/plugin.rattleboard-plugin.json",
+      "readmeUrl": "https://raw.githubusercontent.com/slastrina/rattleboard-plugins/main/plugins/community.afl-matchday/README.md",
+      "previewUrl": "https://raw.githubusercontent.com/slastrina/rattleboard-plugins/main/plugins/community.afl-matchday/preview.json",
+      "folderUrl": "https://github.com/slastrina/rattleboard-plugins/tree/main/plugins/community.afl-matchday",
+      "updated": "2026-11-27"
+    },
     {
       "id": "community.bbc-world",
       "name": "BBC World News",
@@ -78,6 +122,54 @@
       "previewUrl": "https://raw.githubusercontent.com/slastrina/rattleboard-plugins/main/plugins/community.big-countdown/preview.json",
       "folderUrl": "https://github.com/slastrina/rattleboard-plugins/tree/main/plugins/community.big-countdown",
       "updated": "2026-10-19"
+    },
+    {
+      "id": "community.bin-night",
+      "name": "Bin Night",
+      "summary": "An offline reminder for weekly and alternating bin collections.",
+      "author": {
+        "name": "Samuel Lastrina",
+        "github": "slastrina"
+      },
+      "tags": [
+        "home",
+        "calendar"
+      ],
+      "version": "1.0.0",
+      "license": "MIT",
+      "homepage": null,
+      "kind": "script",
+      "needsSecrets": false,
+      "minAppVersion": "0.8.0",
+      "settings": [
+        {
+          "key": "day",
+          "label": "Collection day",
+          "type": "select"
+        },
+        {
+          "key": "recycling",
+          "label": "A known recycling collection date (optional)",
+          "type": "date"
+        },
+        {
+          "key": "organics",
+          "label": "Organics collection",
+          "type": "select"
+        },
+        {
+          "key": "reminder",
+          "label": "Pop up the evening before collection",
+          "type": "toggle"
+        }
+      ],
+      "secrets": [],
+      "hosts": [],
+      "manifestUrl": "https://raw.githubusercontent.com/slastrina/rattleboard-plugins/main/plugins/community.bin-night/plugin.rattleboard-plugin.json",
+      "readmeUrl": "https://raw.githubusercontent.com/slastrina/rattleboard-plugins/main/plugins/community.bin-night/README.md",
+      "previewUrl": "https://raw.githubusercontent.com/slastrina/rattleboard-plugins/main/plugins/community.bin-night/preview.json",
+      "folderUrl": "https://github.com/slastrina/rattleboard-plugins/tree/main/plugins/community.bin-night",
+      "updated": "2026-11-27"
     },
     {
       "id": "community.bitcoin-price",
@@ -416,6 +508,40 @@
       "updated": "2026-10-19"
     },
     {
+      "id": "community.launch-watch",
+      "name": "Launch Watch",
+      "summary": "The next rocket launch, its local launch window and current status.",
+      "author": {
+        "name": "Samuel Lastrina",
+        "github": "slastrina"
+      },
+      "tags": [
+        "space"
+      ],
+      "version": "1.0.0",
+      "license": "MIT",
+      "homepage": "https://thespacedevs.com/llapi",
+      "kind": "script",
+      "needsSecrets": false,
+      "minAppVersion": "0.8.0",
+      "settings": [
+        {
+          "key": "search",
+          "label": "Filter by mission, rocket or agency (optional)",
+          "type": "text"
+        }
+      ],
+      "secrets": [],
+      "hosts": [
+        "ll.thespacedevs.com"
+      ],
+      "manifestUrl": "https://raw.githubusercontent.com/slastrina/rattleboard-plugins/main/plugins/community.launch-watch/plugin.rattleboard-plugin.json",
+      "readmeUrl": "https://raw.githubusercontent.com/slastrina/rattleboard-plugins/main/plugins/community.launch-watch/README.md",
+      "previewUrl": "https://raw.githubusercontent.com/slastrina/rattleboard-plugins/main/plugins/community.launch-watch/preview.json",
+      "folderUrl": "https://github.com/slastrina/rattleboard-plugins/tree/main/plugins/community.launch-watch",
+      "updated": "2026-11-27"
+    },
+    {
       "id": "community.london-arrivals",
       "name": "London arrivals",
       "summary": "Next Tube, bus, DLR or Overground arrivals at a TfL stop, coloured by line status.",
@@ -728,6 +854,84 @@
       "updated": "2026-10-19"
     },
     {
+      "id": "community.rain-window",
+      "name": "Rain Window",
+      "summary": "The next dry stretch and six hours of rain on a coloured forecast strip.",
+      "author": {
+        "name": "Samuel Lastrina",
+        "github": "slastrina"
+      },
+      "tags": [
+        "weather"
+      ],
+      "version": "1.0.0",
+      "license": "MIT",
+      "homepage": "https://open-meteo.com/en/docs",
+      "kind": "script",
+      "needsSecrets": false,
+      "minAppVersion": "0.8.0",
+      "settings": [
+        {
+          "key": "latitude",
+          "label": "Latitude",
+          "type": "number"
+        },
+        {
+          "key": "longitude",
+          "label": "Longitude",
+          "type": "number"
+        }
+      ],
+      "secrets": [],
+      "hosts": [
+        "api.open-meteo.com"
+      ],
+      "manifestUrl": "https://raw.githubusercontent.com/slastrina/rattleboard-plugins/main/plugins/community.rain-window/plugin.rattleboard-plugin.json",
+      "readmeUrl": "https://raw.githubusercontent.com/slastrina/rattleboard-plugins/main/plugins/community.rain-window/README.md",
+      "previewUrl": "https://raw.githubusercontent.com/slastrina/rattleboard-plugins/main/plugins/community.rain-window/preview.json",
+      "folderUrl": "https://github.com/slastrina/rattleboard-plugins/tree/main/plugins/community.rain-window",
+      "updated": "2026-11-27"
+    },
+    {
+      "id": "community.release-radar",
+      "name": "Release Radar",
+      "summary": "The latest releases for up to five public GitHub repositories.",
+      "author": {
+        "name": "Samuel Lastrina",
+        "github": "slastrina"
+      },
+      "tags": [
+        "tech"
+      ],
+      "version": "1.0.0",
+      "license": "MIT",
+      "homepage": "https://docs.github.com/en/rest/releases/releases",
+      "kind": "script",
+      "needsSecrets": false,
+      "minAppVersion": "0.10.7",
+      "settings": [
+        {
+          "key": "repos",
+          "label": "Public repositories (one owner/repo per line)",
+          "type": "lines"
+        },
+        {
+          "key": "notify",
+          "label": "Pop up when a tracked project ships",
+          "type": "toggle"
+        }
+      ],
+      "secrets": [],
+      "hosts": [
+        "api.github.com"
+      ],
+      "manifestUrl": "https://raw.githubusercontent.com/slastrina/rattleboard-plugins/main/plugins/community.release-radar/plugin.rattleboard-plugin.json",
+      "readmeUrl": "https://raw.githubusercontent.com/slastrina/rattleboard-plugins/main/plugins/community.release-radar/README.md",
+      "previewUrl": "https://raw.githubusercontent.com/slastrina/rattleboard-plugins/main/plugins/community.release-radar/preview.json",
+      "folderUrl": "https://github.com/slastrina/rattleboard-plugins/tree/main/plugins/community.release-radar",
+      "updated": "2026-11-27"
+    },
+    {
       "id": "community.snake",
       "name": "Snake",
       "summary": "A game of Snake that plays itself across the board in colour tiles.",
@@ -851,6 +1055,38 @@
       "previewUrl": "https://raw.githubusercontent.com/slastrina/rattleboard-plugins/main/plugins/community.sunrise-sunset/preview.json",
       "folderUrl": "https://github.com/slastrina/rattleboard-plugins/tree/main/plugins/community.sunrise-sunset",
       "updated": "2026-10-19"
+    },
+    {
+      "id": "community.tiny-aquarium",
+      "name": "Tiny Aquarium",
+      "summary": "An offline aquarium with swimming fish, rising bubbles and a rare visitor.",
+      "author": {
+        "name": "Samuel Lastrina",
+        "github": "slastrina"
+      },
+      "tags": [
+        "fun"
+      ],
+      "version": "1.0.0",
+      "license": "MIT",
+      "homepage": null,
+      "kind": "script",
+      "needsSecrets": false,
+      "minAppVersion": "0.8.0",
+      "settings": [
+        {
+          "key": "theme",
+          "label": "Tank colours",
+          "type": "select"
+        }
+      ],
+      "secrets": [],
+      "hosts": [],
+      "manifestUrl": "https://raw.githubusercontent.com/slastrina/rattleboard-plugins/main/plugins/community.tiny-aquarium/plugin.rattleboard-plugin.json",
+      "readmeUrl": "https://raw.githubusercontent.com/slastrina/rattleboard-plugins/main/plugins/community.tiny-aquarium/README.md",
+      "previewUrl": "https://raw.githubusercontent.com/slastrina/rattleboard-plugins/main/plugins/community.tiny-aquarium/preview.json",
+      "folderUrl": "https://github.com/slastrina/rattleboard-plugins/tree/main/plugins/community.tiny-aquarium",
+      "updated": "2026-11-27"
     },
     {
       "id": "community.trivia",

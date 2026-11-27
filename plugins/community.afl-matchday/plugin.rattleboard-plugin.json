@@ -1,0 +1,163 @@
+{
+  "format": 1,
+  "id": "community.afl-matchday",
+  "name": "AFL Matchday",
+  "description": "Your AFL team\u2019s next fixture and match-day scores from Squiggle.",
+  "kind": "json",
+  "fetch": {
+    "url": "https://api.squiggle.com.au/?q=games&year={{settings.season}}&team={{settings.team}}&complete=%21100",
+    "every": "5m",
+    "headers": {
+      "User-Agent": "Rattleboard AFL Matchday (contact.iokig@gmail.com)"
+    }
+  },
+  "pick": {
+    "items": "$.games[*]",
+    "id": "$.id",
+    "time": "$.unixtime",
+    "fields": {
+      "home": "$.hteam",
+      "away": "$.ateam",
+      "hs": "$.hscore",
+      "as": "$.ascore",
+      "phase": "$.timestr",
+      "venue": "$.venue"
+    },
+    "sort": {
+      "path": "$.unixtime",
+      "order": "asc"
+    },
+    "as": "status"
+  },
+  "maxItems": 1,
+  "card": {
+    "template": "{{settings.colour}} {{field.home}} {{field.hs}}\n{{field.away}} {{field.as}}\n{{field.phase|default:NEXT FIXTURE}}\n{{time:ddd d MMM HH:mm}}\n{{field.venue}}",
+    "empty": "AFL MATCHDAY\nNO FIXTURE IN SEASON",
+    "pages": 2
+  },
+  "dwell": "40s",
+  "settings": [
+    {
+      "key": "team",
+      "label": "Team",
+      "type": "select",
+      "default": "5",
+      "options": [
+        {
+          "value": "1",
+          "label": "Adelaide"
+        },
+        {
+          "value": "2",
+          "label": "Brisbane Lions"
+        },
+        {
+          "value": "3",
+          "label": "Carlton"
+        },
+        {
+          "value": "4",
+          "label": "Collingwood"
+        },
+        {
+          "value": "5",
+          "label": "Essendon"
+        },
+        {
+          "value": "6",
+          "label": "Fremantle"
+        },
+        {
+          "value": "7",
+          "label": "Geelong"
+        },
+        {
+          "value": "8",
+          "label": "Gold Coast"
+        },
+        {
+          "value": "9",
+          "label": "GWS Giants"
+        },
+        {
+          "value": "10",
+          "label": "Hawthorn"
+        },
+        {
+          "value": "11",
+          "label": "Melbourne"
+        },
+        {
+          "value": "12",
+          "label": "North Melbourne"
+        },
+        {
+          "value": "13",
+          "label": "Port Adelaide"
+        },
+        {
+          "value": "14",
+          "label": "Richmond"
+        },
+        {
+          "value": "15",
+          "label": "St Kilda"
+        },
+        {
+          "value": "16",
+          "label": "Sydney"
+        },
+        {
+          "value": "17",
+          "label": "West Coast"
+        },
+        {
+          "value": "18",
+          "label": "Western Bulldogs"
+        }
+      ]
+    },
+    {
+      "key": "season",
+      "label": "Season year",
+      "type": "number",
+      "default": 2027
+    },
+    {
+      "key": "colour",
+      "label": "Scoreboard accent",
+      "type": "select",
+      "default": "{r}",
+      "options": [
+        {
+          "value": "{r}",
+          "label": "Red"
+        },
+        {
+          "value": "{o}",
+          "label": "Orange"
+        },
+        {
+          "value": "{y}",
+          "label": "Yellow"
+        },
+        {
+          "value": "{g}",
+          "label": "Green"
+        },
+        {
+          "value": "{b}",
+          "label": "Blue"
+        },
+        {
+          "value": "{v}",
+          "label": "Violet"
+        },
+        {
+          "value": "{w}",
+          "label": "White"
+        }
+      ]
+    }
+  ]
+}

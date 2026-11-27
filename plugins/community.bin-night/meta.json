@@ -1,0 +1,17 @@
+{
+  "name": "Bin Night",
+  "summary": "An offline reminder for weekly and alternating bin collections.",
+  "author": {
+    "name": "Samuel Lastrina",
+    "github": "slastrina"
+  },
+  "tags": [
+    "home",
+    "calendar"
+  ],
+  "version": "1.0.0",
+  "license": "MIT",
+  "needsSecrets": false,
+  "minAppVersion": "0.8.0",
+  "updated": "2026-11-27"
+}

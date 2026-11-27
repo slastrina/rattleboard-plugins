@@ -1,0 +1,27 @@
+{
+  "format": 1,
+  "id": "community.rain-window",
+  "name": "Rain Window",
+  "description": "The next dry stretch and six hours of rain on a coloured forecast strip.",
+  "kind": "script",
+  "script": "script.js",
+  "hosts": [
+    "api.open-meteo.com"
+  ],
+  "every": "30m",
+  "dwell": "35s",
+  "settings": [
+    {
+      "key": "latitude",
+      "label": "Latitude",
+      "type": "number",
+      "default": -37.81
+    },
+    {
+      "key": "longitude",
+      "label": "Longitude",
+      "type": "number",
+      "default": 144.96
+    }
+  ]
+}

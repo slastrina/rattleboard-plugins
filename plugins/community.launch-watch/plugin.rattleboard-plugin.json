@@ -1,0 +1,21 @@
+{
+  "format": 1,
+  "id": "community.launch-watch",
+  "name": "Launch Watch",
+  "description": "The next rocket launch, its local launch window and current status.",
+  "kind": "script",
+  "script": "script.js",
+  "hosts": [
+    "ll.thespacedevs.com"
+  ],
+  "every": "1h",
+  "dwell": "35s",
+  "settings": [
+    {
+      "key": "search",
+      "label": "Filter by mission, rocket or agency (optional)",
+      "type": "text",
+      "default": ""
+    }
+  ]
+}

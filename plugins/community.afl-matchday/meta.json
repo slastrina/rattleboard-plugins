@@ -1,0 +1,17 @@
+{
+  "name": "AFL Matchday",
+  "summary": "Your AFL team\u2019s next fixture and match-day scores from Squiggle.",
+  "author": {
+    "name": "Samuel Lastrina",
+    "github": "slastrina"
+  },
+  "tags": [
+    "sport"
+  ],
+  "version": "1.0.0",
+  "license": "MIT",
+  "homepage": "https://api.squiggle.com.au/",
+  "needsSecrets": false,
+  "minAppVersion": "0.7.0",
+  "updated": "2026-11-27"
+}

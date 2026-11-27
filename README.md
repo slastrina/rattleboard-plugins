@@ -36,6 +36,13 @@ A plugin is one small JSON file that adds a **source** to your board's rotation:
 | [Snake](plugins/community.snake) | A game of Snake that plays itself in colour tiles (script) | No |
 | [Game of Life](plugins/community.game-of-life) | Conway's Game of Life, coloured by age (script) | No |
 
+| [AFL Matchday](plugins/community.afl-matchday) | A team's next AFL fixture and match-day scores (Squiggle) | No |
+| [Rain Window](plugins/community.rain-window) | The next dry stretch and an hourly rain strip (Open-Meteo, script) | No |
+| [Tiny Aquarium](plugins/community.tiny-aquarium) | Fish, bubbles and rare jellyfish in an offline aquarium (script) | No |
+| [Bin Night](plugins/community.bin-night) | Weekly and fortnightly bin reminders, calculated offline (script) | No |
+| [Launch Watch](plugins/community.launch-watch) | The next rocket launch, local launch window and current status (script) | No |
+| [Release Radar](plugins/community.release-radar) | Latest releases for up to five public GitHub repositories (script) | No |
+
 The full list, with authors, versions and the hosts each plugin contacts, is [`index.json`](index.json).
 
 ## Installing a plugin
@@ -76,7 +83,7 @@ The apps read `index.json` from
 
 New plugins and improvements are welcome. In short:
 
-- Plugins are `rss`, `json`, `ical` or `text` only. **No `command` plugins**: they run programs on someone's computer, and Rattleboard refuses them from links.
+- Plugins can be `rss`, `json`, `ical`, `text` or `script`. **No `command` plugins**: they run programs on someone's computer, and Rattleboard refuses them from links.
 - Every address is `https://`.
 - **No keys or tokens in any file.** Declare a `secrets` field and the user enters their own.
 - Respect the service's terms and rate limits, and fetch no more often than the data changes.

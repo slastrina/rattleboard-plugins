@@ -1,0 +1,17 @@
+{
+  "name": "Rain Window",
+  "summary": "The next dry stretch and six hours of rain on a coloured forecast strip.",
+  "author": {
+    "name": "Samuel Lastrina",
+    "github": "slastrina"
+  },
+  "tags": [
+    "weather"
+  ],
+  "version": "1.0.0",
+  "license": "MIT",
+  "needsSecrets": false,
+  "minAppVersion": "0.8.0",
+  "updated": "2026-11-27",
+  "homepage": "https://open-meteo.com/en/docs"
+}
