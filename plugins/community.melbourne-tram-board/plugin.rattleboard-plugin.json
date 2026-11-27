@@ -1,0 +1,51 @@
+{
+  "format": 1,
+  "id": "community.melbourne-tram-board",
+  "name": "Melbourne Tram Board",
+  "description": "The next three departures from a Melbourne tram stop, with route numbers and minutes to go.",
+  "kind": "script",
+  "script": "script.js",
+  "hosts": [
+    "timetableapi.ptv.vic.gov.au"
+  ],
+  "every": "1m",
+  "dwell": "30s",
+  "settings": [
+    {
+      "key": "devid",
+      "label": "PTV developer ID",
+      "default": "",
+      "type": "text"
+    },
+    {
+      "key": "stop",
+      "label": "PTV tram stop ID",
+      "default": "",
+      "type": "text"
+    },
+    {
+      "key": "label",
+      "label": "Name on the card",
+      "default": "Tram stop",
+      "type": "text"
+    },
+    {
+      "key": "route",
+      "label": "Only this tram route number (optional)",
+      "default": "",
+      "type": "text"
+    },
+    {
+      "key": "direction",
+      "label": "Only this PTV direction ID (optional)",
+      "default": "",
+      "type": "text"
+    }
+  ],
+  "secrets": [
+    {
+      "key": "key",
+      "label": "PTV API key"
+    }
+  ]
+}

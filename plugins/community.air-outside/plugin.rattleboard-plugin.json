@@ -1,0 +1,27 @@
+{
+  "format": 1,
+  "id": "community.air-outside",
+  "name": "Air Outside",
+  "description": "The local PM2.5 forecast and six hours of concentrations in a strip of colour tiles.",
+  "kind": "script",
+  "script": "script.js",
+  "hosts": [
+    "air-quality-api.open-meteo.com"
+  ],
+  "every": "30m",
+  "dwell": "30s",
+  "settings": [
+    {
+      "key": "latitude",
+      "label": "Latitude",
+      "default": -37.81,
+      "type": "number"
+    },
+    {
+      "key": "longitude",
+      "label": "Longitude",
+      "default": 144.96,
+      "type": "number"
+    }
+  ]
+}

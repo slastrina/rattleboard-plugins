@@ -1,0 +1,17 @@
+{
+  "name": "Melbourne Tram Board",
+  "summary": "The next three departures from a Melbourne tram stop, with route numbers and minutes to go.",
+  "author": {
+    "name": "Samuel Lastrina",
+    "github": "slastrina"
+  },
+  "tags": [
+    "transport"
+  ],
+  "version": "1.0.0",
+  "license": "MIT",
+  "needsSecrets": true,
+  "homepage": "https://www.vic.gov.au/public-transport-timetable-api",
+  "minAppVersion": "0.8.0",
+  "updated": "2026-11-27"
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Air Outside",
+  "summary": "The local PM2.5 forecast and six hours of concentrations in a strip of colour tiles.",
+  "author": {
+    "name": "Samuel Lastrina",
+    "github": "slastrina"
+  },
+  "tags": [
+    "weather"
+  ],
+  "version": "1.0.0",
+  "license": "MIT",
+  "needsSecrets": false,
+  "homepage": "https://open-meteo.com/en/docs/air-quality-api",
+  "minAppVersion": "0.8.0",
+  "updated": "2026-11-27"
+}

@@ -43,6 +43,9 @@ A plugin is one small JSON file that adds a **source** to your board's rotation:
 | [Launch Watch](plugins/community.launch-watch) | The next rocket launch, local launch window and current status (script) | No |
 | [Release Radar](plugins/community.release-radar) | Latest releases for up to five public GitHub repositories (script) | No |
 
+| [Melbourne Tram Board](plugins/community.melbourne-tram-board) | Route numbers and departure times for the next three trams at a Melbourne stop | Yes (free, from PTV) |
+| [Air Outside](plugins/community.air-outside) | Local PM2.5 and six hours of forecast concentrations (Open-Meteo, script) | No |
+
 The full list, with authors, versions and the hosts each plugin contacts, is [`index.json`](index.json).
 
 ## Installing a plugin

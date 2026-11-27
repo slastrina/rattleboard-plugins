@@ -48,6 +48,45 @@
       "updated": "2026-11-27"
     },
     {
+      "id": "community.air-outside",
+      "name": "Air Outside",
+      "summary": "The local PM2.5 forecast and six hours of concentrations in a strip of colour tiles.",
+      "author": {
+        "name": "Samuel Lastrina",
+        "github": "slastrina"
+      },
+      "tags": [
+        "weather"
+      ],
+      "version": "1.0.0",
+      "license": "MIT",
+      "homepage": "https://open-meteo.com/en/docs/air-quality-api",
+      "kind": "script",
+      "needsSecrets": false,
+      "minAppVersion": "0.8.0",
+      "settings": [
+        {
+          "key": "latitude",
+          "label": "Latitude",
+          "type": "number"
+        },
+        {
+          "key": "longitude",
+          "label": "Longitude",
+          "type": "number"
+        }
+      ],
+      "secrets": [],
+      "hosts": [
+        "air-quality-api.open-meteo.com"
+      ],
+      "manifestUrl": "https://raw.githubusercontent.com/slastrina/rattleboard-plugins/main/plugins/community.air-outside/plugin.rattleboard-plugin.json",
+      "readmeUrl": "https://raw.githubusercontent.com/slastrina/rattleboard-plugins/main/plugins/community.air-outside/README.md",
+      "previewUrl": "https://raw.githubusercontent.com/slastrina/rattleboard-plugins/main/plugins/community.air-outside/preview.json",
+      "folderUrl": "https://github.com/slastrina/rattleboard-plugins/tree/main/plugins/community.air-outside",
+      "updated": "2026-11-27"
+    },
+    {
       "id": "community.bbc-world",
       "name": "BBC World News",
       "summary": "New world headlines from BBC News, one per card.",
@@ -584,6 +623,65 @@
       "previewUrl": "https://raw.githubusercontent.com/slastrina/rattleboard-plugins/main/plugins/community.london-arrivals/preview.json",
       "folderUrl": "https://github.com/slastrina/rattleboard-plugins/tree/main/plugins/community.london-arrivals",
       "updated": "2026-10-19"
+    },
+    {
+      "id": "community.melbourne-tram-board",
+      "name": "Melbourne Tram Board",
+      "summary": "The next three departures from a Melbourne tram stop, with route numbers and minutes to go.",
+      "author": {
+        "name": "Samuel Lastrina",
+        "github": "slastrina"
+      },
+      "tags": [
+        "transport"
+      ],
+      "version": "1.0.0",
+      "license": "MIT",
+      "homepage": "https://www.vic.gov.au/public-transport-timetable-api",
+      "kind": "script",
+      "needsSecrets": true,
+      "minAppVersion": "0.8.0",
+      "settings": [
+        {
+          "key": "devid",
+          "label": "PTV developer ID",
+          "type": "text"
+        },
+        {
+          "key": "stop",
+          "label": "PTV tram stop ID",
+          "type": "text"
+        },
+        {
+          "key": "label",
+          "label": "Name on the card",
+          "type": "text"
+        },
+        {
+          "key": "route",
+          "label": "Only this tram route number (optional)",
+          "type": "text"
+        },
+        {
+          "key": "direction",
+          "label": "Only this PTV direction ID (optional)",
+          "type": "text"
+        }
+      ],
+      "secrets": [
+        {
+          "key": "key",
+          "label": "PTV API key"
+        }
+      ],
+      "hosts": [
+        "timetableapi.ptv.vic.gov.au"
+      ],
+      "manifestUrl": "https://raw.githubusercontent.com/slastrina/rattleboard-plugins/main/plugins/community.melbourne-tram-board/plugin.rattleboard-plugin.json",
+      "readmeUrl": "https://raw.githubusercontent.com/slastrina/rattleboard-plugins/main/plugins/community.melbourne-tram-board/README.md",
+      "previewUrl": "https://raw.githubusercontent.com/slastrina/rattleboard-plugins/main/plugins/community.melbourne-tram-board/preview.json",
+      "folderUrl": "https://github.com/slastrina/rattleboard-plugins/tree/main/plugins/community.melbourne-tram-board",
+      "updated": "2026-11-27"
     },
     {
       "id": "community.next-public-holiday",
