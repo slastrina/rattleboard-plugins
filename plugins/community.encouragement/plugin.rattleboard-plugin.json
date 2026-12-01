@@ -1,0 +1,13 @@
+{
+  "format": 1,
+  "id": "community.encouragement",
+  "name": "A Little Encouragement",
+  "description": "Short affirmations, praise and gentle reminders, shuffled on your device",
+  "kind": "script",
+  "script": "script.js",
+  "hosts": [],
+  "every": "1h",
+  "dwell": "15s",
+  "newEachTime": true,
+  "card": { "chip": "violet" }
+}

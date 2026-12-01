@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-11-27T00:00:00Z",
+  "generated": "2026-12-02T00:00:00Z",
   "repo": "https://github.com/slastrina/rattleboard-plugins",
   "plugins": [
     {
@@ -307,6 +307,33 @@
       "previewUrl": "https://raw.githubusercontent.com/slastrina/rattleboard-plugins/main/plugins/community.dinner-idea/preview.json",
       "folderUrl": "https://github.com/slastrina/rattleboard-plugins/tree/main/plugins/community.dinner-idea",
       "updated": "2026-10-22"
+    },
+    {
+      "id": "community.encouragement",
+      "name": "A Little Encouragement",
+      "summary": "A kind reminder or a bit of praise each time it comes round. Works offline.",
+      "author": {
+        "name": "Samuel Lastrina",
+        "github": "slastrina"
+      },
+      "tags": [
+        "fun",
+        "home"
+      ],
+      "version": "1.0.0",
+      "license": "MIT",
+      "homepage": null,
+      "kind": "script",
+      "needsSecrets": false,
+      "minAppVersion": "0.10.7",
+      "settings": [],
+      "secrets": [],
+      "hosts": [],
+      "manifestUrl": "https://raw.githubusercontent.com/slastrina/rattleboard-plugins/main/plugins/community.encouragement/plugin.rattleboard-plugin.json",
+      "readmeUrl": "https://raw.githubusercontent.com/slastrina/rattleboard-plugins/main/plugins/community.encouragement/README.md",
+      "previewUrl": "https://raw.githubusercontent.com/slastrina/rattleboard-plugins/main/plugins/community.encouragement/preview.json",
+      "folderUrl": "https://github.com/slastrina/rattleboard-plugins/tree/main/plugins/community.encouragement",
+      "updated": "2026-12-02"
     },
     {
       "id": "community.exchange-rate",

@@ -1,0 +1,11 @@
+{
+  "name": "A Little Encouragement",
+  "summary": "A kind reminder or a bit of praise each time it comes round. Works offline.",
+  "author": { "name": "Samuel Lastrina", "github": "slastrina" },
+  "tags": ["fun", "home"],
+  "version": "1.0.0",
+  "license": "MIT",
+  "needsSecrets": false,
+  "minAppVersion": "0.10.7",
+  "updated": "2026-12-02"
+}

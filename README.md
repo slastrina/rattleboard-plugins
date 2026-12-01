@@ -24,6 +24,7 @@ A plugin is one small JSON file that adds a **source** to your board's rotation:
 | [Next public holiday](plugins/community.next-public-holiday) | The next holiday in your country or state, and days to go (script) | No |
 | [Sun and moon](plugins/community.sun-and-moon) | Sunrise, sunset and the moon's phase, worked out on your device (script) | No |
 | [Dad joke](plugins/community.dad-joke) | A new dad joke every time it comes round (script) | No |
+| [A Little Encouragement](plugins/community.encouragement) | A kind reminder or a bit of praise each time it comes round (script) | No |
 | [GitHub reviews](plugins/community.github-reviews) | PRs waiting for your review, yours, and unread notifications (script) | Yes (a GitHub token) |
 | [London arrivals](plugins/community.london-arrivals) | Next arrivals at a TfL stop, coloured by line status (script) | No |
 | [Big countdown](plugins/community.big-countdown) | Days to go in big colour digits with a filling bar (script) | No |
