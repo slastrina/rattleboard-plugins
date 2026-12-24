@@ -4,6 +4,7 @@
   "name": "Snake",
   "description": "A game of Snake that plays itself across the board in colour tiles, moving every 10 seconds (runs on your device)",
   "kind": "script",
+  "displays": ["flap", "dots"],
   "script": "script.js",
   "hosts": [],
   "every": "10s",

@@ -6,6 +6,8 @@
 //
 // Install the plugin and add it as a source first. Set the board to Standard (6×22), since
 // the preview is drawn at the board's own size. The first page of the card is saved.
+// On a board of flip dots, a plugin that draws dots has its picture saved too, in
+// preview-dots.json.
 // No dependencies (Node 20+: fetch is built in).
 
 import { writeFileSync, existsSync } from "node:fs";
@@ -56,6 +58,10 @@ try {
   checkPreview(preview);
 } catch (e) {
   die(`${e.message} (the board says: ${p.reason ?? "nothing"})`);
+}
+if (p.dots?.[0]) {
+  writeFileSync(join(dir, "preview-dots.json"), JSON.stringify(p.dots[0]) + "\n");
+  console.log(`Wrote plugins/${id}/preview-dots.json`);
 }
 if (preview.rows !== 6 || preview.cols !== 22) console.log(`Note: this board is ${preview.rows}×${preview.cols}; Standard (6×22) previews are preferred.`);
 const rows = preview.characters.map((r) => `    ${JSON.stringify(r)}`).join(",\n");

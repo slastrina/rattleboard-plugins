@@ -4,6 +4,7 @@
   "name": "Sun and moon",
   "description": "Today's sunrise and sunset, and the moon's phase, worked out on your device (no network at all)",
   "kind": "script",
+  "displays": ["flap", "dots"],
   "script": "script.js",
   "hosts": [],
   "every": "5m",

@@ -198,6 +198,7 @@ Only `format`, `id`, `name` and `kind` are always needed. Unknown fields are ign
 | `maxItems` | 1–50 items taken from each fetch (default 10), after `pick.where` and `pick.sort` |
 | `dwell` | How long the card stays up, `10s` to `1h`. Users can change it. |
 | `newEachTime` | `true` for `script`, `json` and `command`: runs it again as soon as its card has been shown, so it's different every time it comes round (a joke, a quote), and never changes while it's up. At most once a minute; `every` still applies when it isn't shown. Rattleboard 0.10.7 and later; older versions ignore it and use `every`. |
+| `displays` | What the plugin draws for: `["flap"]` (as if left out), `["flap", "dots"]` (it also has pictures for flip-dot boards) or `["dots"]` (it only makes sense there, and boards of flaps leave it out of the rotation). Every plugin shows on every board as characters; only `script` plugins can list `dots`. See [Flip dots](#flip-dots-0130-and-later). |
 | `schedule` | When it may show: `{"days": ["mon", "tue", "wed", "thu", "fri"], "from": "07:00", "to": "10:00"}`. No days means every day; `from`/`to` may run past midnight. |
 | `settings` | Up to 30 fields for the user: `key` (letters, digits, `_`), `label`, `type` and `default`. Types: `text`, `number`, `toggle`, `select` (with `options`: values, or `{"value": …, "label": …}`), `date` (`2026-12-25`), `time` (`07:30`) and `lines` (a list, one per line). |
 | `secrets` | Up to 10 private values, like API keys: `key` and `label`. See [Plugins that need a key](#plugins-that-need-a-key). |
@@ -382,7 +383,7 @@ The script's default export is a function (it may be `async`) that gets one argu
 | | |
 | --- | --- |
 | `ctx.settings` | The source's settings, by key (read-only) |
-| `ctx.board` | `{ rows, cols }`: the board's size, like `{ rows: 6, cols: 22 }` |
+| `ctx.board` | `{ rows, cols, dots }`: the board's size, like `{ rows: 6, cols: 22 }`. `dots` is its size in dots (`{ width: 132, height: 48 }`) on a flip-dot board, and `null` on flaps. |
 | `ctx.now` | The time, in milliseconds since 1970. `Date.now()` and `new Date()` give the same time; it doesn't move during a run. |
 | `ctx.local`, `ctx.utcOffset` | The board's local time as `"2026-10-19T09:41:00"`, and its offset from UTC in minutes (660 for Melbourne in summer). Use these rather than `Date`'s local methods, which may be in another time zone. |
 | `ctx.name` | The source's name |
@@ -391,6 +392,7 @@ The script's default export is a function (it may be `async`) that gets one argu
 | `ctx.hasSecret("token")` | Whether the user has entered that secret |
 | `ctx.hmac(algo, key, data)` | An HMAC in lower-case hex: `algo` is `sha1`, `sha256` or `sha512`; `key` is text or `ctx.secret("key")`. For APIs that want signed requests. |
 | `ctx.store` | A little memory between runs, per source: `get(key)`, `set(key, value)` (any JSON), `delete(key)`, `keys()`. 16 KB in all. It's kept only when a run succeeds. |
+| `ctx.canvas(width, height)`, `ctx.clip(count, options, draw)` | A picture, or an animation, for a flip-dot board. See [Flip dots](#flip-dots-0130-and-later). |
 | `ctx.log(...)`, `console.log(...)` | Lines for the source's log in Settings (the last run's first 50 lines) |
 
 #### What a script returns
@@ -403,6 +405,31 @@ The script's default export is a function (it may be `async`) that gets one argu
 | `null` | Nothing to show this time |
 
 Anything else (or a result that isn't JSON data) is an error. Errors appear in the source's settings and its preview, as a feed's errors do; the card it showed before stays up.
+
+#### Flip dots (0.13.0 and later)
+
+A Rattleboard can show flip dots instead of flaps: every character is a cell of 6 × 8 dots, so a Standard board is 132 × 48. Every plugin works there as it is. A script can also draw a picture, or a clip of up to 15 frames a second, and return it as `dots` beside its `text` or `characters` (in `pages`, beside each page's):
+
+```js
+export default function (ctx) {
+  const card = { text: "Hello" };
+  if (ctx.board.dots) {
+    const { width, height } = ctx.board.dots;
+    card.dots = ctx.clip(30, { fps: 10 }, (c, i) => {
+      c.disc((i / 30) * width, height / 2, 5, "red");
+      c.text("HELLO", (width - c.textWidth("HELLO", 2)) / 2, height - 16, "on", 2);
+    });
+  }
+  return card;
+}
+```
+
+- **`ctx.canvas()`** is a blank picture the size of the board (or `ctx.canvas(width, height)`, up to 240 × 96). It has `width` and `height`, and `set(x, y, color)`, `get(x, y)`, `rect(x, y, w, h, color)`, `line(x0, y0, x1, y1, color)`, `circle(x, y, r, color)`, `disc(x, y, r, color)`, `text(string, x, y, color, scale)` (5 × 7 letters, 6 dots apart), `textWidth(string, scale)`, `clear(color)` and `copy()`. Anything off the edge is left out.
+- **Colours** are `on` (the default: lit in the board's own colour), `off`, `red`, `orange`, `yellow`, `green`, `blue`, `violet` and `white`. Most boards have one colour, where everything but `off` looks the same: don't rely on colour to be understood.
+- **`ctx.clip(count, options, draw)`** makes an animation: `draw(canvas, i)` draws frame `i` on a canvas of its own, or returns another one. `options` are `fps` (0.1 to 15, default 10), `loop` (default `true`) and `sync` (`true` follows the clock: frame `floor(unix time × fps) mod count`, for a second hand). Up to 120 frames.
+- **Always send characters too.** Flaps, Vestaboards and older Rattleboards show those.
+- Draw for `ctx.board.dots`, not for 132 × 48: boards come in every size. A run has 250 ms, so draw what doesn't move once and `copy()` it.
+- Put `"displays": ["flap", "dots"]` in the manifest, and add `preview-dots.json`, a sample of the picture (`make-preview.mjs` saves it from a board set to flip dots; `plugin_card` does with `--dots`). A `["dots"]` plugin needs `"minAppVersion": "0.13.0"` in `meta.json`. One that draws for both doesn't: check `ctx.board.dots` first, as above, and older versions show the characters.
 
 #### Limits
 

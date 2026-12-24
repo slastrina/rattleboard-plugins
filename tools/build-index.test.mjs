@@ -3,7 +3,7 @@
 import { test } from "node:test";
 import { readdirSync, readFileSync } from "node:fs";
 import assert from "node:assert/strict";
-import { checkManifest, checkMeta, checkPreview, checkFilters, duration, parsePath, hostsOf, checkHost, checkScript, stripLiterals } from "./build-index.mjs";
+import { checkManifest, checkMeta, checkPreview, checkFilters, duration, parsePath, hostsOf, checkHost, checkScript, stripLiterals, checkDisplays, checkDots } from "./build-index.mjs";
 
 const hn = () => ({
   format: 1, id: "community.hn", name: "Hacker News", kind: "rss",
@@ -18,6 +18,20 @@ test("a good manifest passes", () => {
   const f = checkManifest(hn(), "community.hn");
   assert.equal(f.every, 900);
   assert.deepEqual(f.secrets, [{ key: "token", label: "API token" }]);
+});
+
+test("displays", () => {
+  assert.equal(checkDisplays({ kind: "rss" }), null);
+  assert.deepEqual(checkDisplays({ kind: "script", displays: ["dots", "flap"] }), ["flap", "dots"]);
+  for (const displays of [[], ["led"], "dots", ["dots", "dots"]]) assert.throws(() => checkDisplays({ kind: "script", displays }), /displays must be/);
+  assert.throws(() => checkDisplays({ kind: "json", displays: ["dots"] }), /Only script plugins/);
+});
+
+test("dots, as every engine reads them", () => {
+  for (const v of JSON.parse(readFileSync(new URL("../conformance/dots/parse.json", import.meta.url)))) {
+    if (v.ok) checkDots(v.dots);
+    else assert.throws(() => checkDots(v.dots), undefined, JSON.stringify(v.dots).slice(0, 80));
+  }
 });
 
 test("the desktop's refusals are refused here too", () => {

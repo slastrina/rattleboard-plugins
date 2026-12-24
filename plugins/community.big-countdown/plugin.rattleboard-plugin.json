@@ -4,6 +4,7 @@
   "name": "Big countdown",
   "description": "Days to go in big digits, with a colour bar that fills up as the day gets closer (worked out on your device)",
   "kind": "script",
+  "displays": ["flap", "dots"],
   "script": "script.js",
   "hosts": [],
   "every": "1m",

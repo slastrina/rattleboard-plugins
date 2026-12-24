@@ -5,6 +5,8 @@ Every Rattleboard engine that runs script plugins (`"kind": "script"`) runs thes
 - `script/NNN-name.json`: one vector each: a script, the input it runs with, canned answers for its fetches, and what must come out.
 - `script-prelude.js`: the JavaScript half of the script API, which every engine evaluates word for word before the plugin's module. It's a copy of the desktop's `crates/rattleboard-core/src/script_prelude.js`; keep them identical (`scripts/sync-conformance.sh` in the desktop repository copies it here and the vectors there).
 
+- `dots/`: flip dots: `cells.json` (characters as dots), `parse.json` (pictures an engine takes, and what it says about those it refuses) and `faces.json` (the built-in clocks and weather, each clip by the hash of its frames).
+
 ## A vector
 
 ```json
@@ -14,7 +16,7 @@ Every Rattleboard engine that runs script plugins (`"kind": "script"`) runs thes
   "script": "export default async function (ctx) { ... }",
   "input": {
     "now": 1792363260000, "local": "2026-10-19T09:41:00", "utcOffset": 660,
-    "board": { "rows": 6, "cols": 22 }, "name": "Test",
+    "board": { "rows": 6, "cols": 22, "dots": false }, "name": "Test",
     "settings": {}, "secrets": { "token": "abc" }, "store": {},
     "hosts": ["api.example.com"]
   },

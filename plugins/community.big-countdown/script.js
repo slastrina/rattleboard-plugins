@@ -1,7 +1,8 @@
 // Big countdown: the days left drawn as 3×5 digits made of colour tiles, the title beside
 // them, and a bar along the bottom row that fills (red to violet) from the start date to the
 // day. The whole layout is returned as "characters", so it's exactly as drawn. On the day it's
-// an alert, once; small boards get plain text.
+// an alert, once; small boards get plain text. A flip-dot board also counts the hours,
+// minutes and seconds to midnight.
 
 const DIGITS = [
   ["###", "#.#", "#.#", "#.#", "###"], [".#.", "##.", ".#.", ".#.", "###"], ["###", "..#", "###", "#..", "###"],
@@ -33,6 +34,39 @@ function wrap(text, width) {
     else lines.push(w);
   }
   return lines;
+}
+
+/** On flip dots: the whole days left, large, the title, and the hours, minutes and seconds
+ *  after them ticking down. */
+function ticking(ctx, title, days, done, colour) {
+  const { width: w, height: h } = ctx.board.dots;
+  if (h < 40) return undefined;
+  const ink = (k, of) => (colour === "rainbow" ? 2 + Math.floor((k * 6) / of) : (COLOURS[colour] || 69) - 61);
+  // Whole days, and the clock below has the rest of today
+  const whole = days - 1, back = ctx.canvas();
+  if (whole) {
+    const digits = String(whole), scale = digits.length > 3 ? 3 : 4, numberW = back.textWidth(digits, scale);
+    [...digits].forEach((d, k) => back.text(d, 2 + k * 6 * scale, 1, colour === "rainbow" ? RAINBOW[(whole + k) % 6] - 61 : ink(0, 1), scale));
+    // The title beside them
+    const left = numberW + 7, room = w - left, lines = [whole === 1 ? "DAY TO" : "DAYS TO", ...wrap(title, Math.floor((room + 1) / 6))].slice(0, 3);
+    const top = 1 + Math.floor((28 - lines.length * 9 + 2) / 2);
+    lines.forEach((s, i) => back.text(s, left + Math.max(0, (room - back.textWidth(s)) / 2), top + i * 9));
+  } else {
+    wrap(`${title} in`, Math.floor(w / 6)).slice(0, 2).forEach((s, i) => back.text(s, (w - back.textWidth(s)) / 2, i * 9));
+  }
+  // The bar, in a hairline box
+  back.rect(0, h - 5, w, 5).rect(1, h - 4, w - 2, 3, 0);
+  for (let x = 0; x < Math.round(done * (w - 2)); x++) back.rect(1 + x, h - 4, 1, 3, ink(x, w - 2));
+  // To midnight on the board's own clock, by the clock (sync): two minutes of frames, so it
+  // stays right until the next run.
+  const start = Math.floor(ctx.now / 120000) * 120, now = Math.floor(ctx.now / 1000);
+  const midnight = Math.floor((now + ctx.utcOffset * 60) / 86400 + 1) * 86400 - ctx.utcOffset * 60;
+  const two = (n) => String(n).padStart(2, "0"), size = whole ? 1 : 2;
+  return ctx.clip(120, { fps: 1, sync: true }, (_, i) => {
+    const c = back.copy(), left = Math.max(0, midnight - (start + i < now - 30 ? start + i + 120 : start + i));
+    const s = `${two(Math.floor(left / 3600))}:${two(Math.floor(left / 60) % 60)}:${two(left % 60)}`;
+    return c.text(s, (w - c.textWidth(s, size)) / 2, whole ? h - 14 : 20 + (h - 48) / 2, "on", size);
+  });
 }
 
 const dayOf = (ymd) => Date.parse(ymd + "T00:00:00Z");
@@ -94,5 +128,5 @@ export default function (ctx) {
   const out = Array.from({ length: rows }, () => new Array(cols).fill(0));
   const off = Math.floor((rows - 6) / 2);
   grid.forEach((row, r) => (out[off + r] = row));
-  return { characters: out, color: chip, id: `${title}-${date}-${days}` };
+  return { characters: out, color: chip, id: `${title}-${date}-${days}`, dots: ctx.board.dots ? ticking(ctx, title, days, done, colour) : undefined };
 }

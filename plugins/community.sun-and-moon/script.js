@@ -1,7 +1,8 @@
 // Sun and moon: sunrise and sunset from the sunrise equation, and the moon's phase from its
 // age in the synodic month. Everything is worked out here; nothing is fetched. The corner
 // colour follows the moon: violet when new, blue as a crescent, green at a quarter, yellow
-// when gibbous and white when full.
+// when gibbous and white when full. A flip-dot board draws the moon as it looks tonight (the
+// other way up south of the equator), with a few stars.
 
 const RAD = Math.PI / 180;
 const J1970 = 2440587.5;
@@ -45,7 +46,37 @@ function moon(ms) {
   const age = (((julian(ms) - NEW_MOON) % SYNODIC) + SYNODIC) % SYNODIC;
   const [, name, color] = PHASES.find(([upTo]) => age < upTo);
   const lit = Math.round(((1 - Math.cos((2 * Math.PI * age) / SYNODIC)) / 2) * 100);
-  return { name, color, lit };
+  return { name, color, lit, turn: age / SYNODIC };
+}
+
+/** The moon at `turn` (0 new, 0.5 full), lit from the right as it waxes, or the left. */
+function drawMoon(ctx, turn, south, lines) {
+  const { width: w, height: h } = ctx.board.dots;
+  if (h < 40 || w < 120) return undefined;
+  const r = Math.min(22, h / 2 - 2), cx = r + 4, cy = h / 2 - 0.5, k = Math.cos(2 * Math.PI * turn);
+  const back = ctx.canvas();
+  const seas = [[-0.35, -0.3, 0.26], [0.15, -0.42, 0.18], [0.3, -0.05, 0.2], [-0.4, 0.22, 0.22], [0.1, 0.5, 0.12]];
+  for (let y = -Math.floor(r); y <= r; y++) {
+    const half = Math.sqrt(Math.max(0, r * r - y * y));
+    for (let x = Math.ceil(-half); x <= half; x++) {
+      const side = (south ? -x : x) * (turn < 0.5 ? 1 : -1);
+      if (side < half * k) continue;
+      // The seas are speckled, turned with the moon
+      const u = ((south ? -x : x) / r), v = ((south ? -y : y) / r);
+      const sea = seas.some(([a, b, s]) => (u - a) * (u - a) + (v - b) * (v - b) < s * s);
+      if (!sea || (x + y) % 2 === 0) back.set(cx + x, cy + y, "white");
+    }
+  }
+  // The dark side's edge
+  back.circle(cx, cy, r, "white");
+  const left = 2 * r + 9, room = w - left, top = Math.max(0, Math.floor((h - lines.length * 9 + 2) / 2));
+  lines.forEach(([s, col], i) => back.text(s, left + (room - back.textWidth(s)) / 2, top + i * 9, col));
+  const stars = [[2, 3], [2 * r + 5, 4], [3, h - 5], [2 * r + 6, h - 7], [w - 4, h - 3]];
+  return ctx.clip(6, { fps: 1.5 }, (_, f) => {
+    const c = back.copy();
+    stars.forEach(([x, y], i) => i !== f && c.set(x, y, "white"));
+    return c;
+  });
 }
 
 export default function (ctx) {
@@ -63,5 +94,10 @@ export default function (ctx) {
   const m = moon(ctx.now);
   const sunLine = s.none ? [s.none] : [`Rise ${clock(s.rise)}`, `Set ${clock(s.set)}`];
   const lines = ctx.board.rows >= 5 ? [...sunLine, "", m.name, `${m.lit}% lit`] : s.none ? [s.none, m.name] : [`Sun ${clock(s.rise).replace(/ [AP]M/, "")}-${clock(s.set).replace(/ [AP]M/, "")}`, m.name, `${m.lit}% lit`];
-  return { text: lines.join("\n"), color: m.color };
+  let dots;
+  if (ctx.board.dots) {
+    const short = s.none ? s.none.split(" ") : [`Rise ${clock(s.rise)}`, `Set ${clock(s.set)}`];
+    dots = drawMoon(ctx, m.turn, lat < 0, [...short.map((t) => [t, "yellow"]), ...m.name.split(" ").map((t) => [t, "on"]), [`${m.lit}% lit`, "on"]]);
+  }
+  return { text: lines.join("\n"), color: m.color, dots };
 }

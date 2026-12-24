@@ -369,6 +369,13 @@
       "$ref": "#/$defs/duration",
       "description": "10s to 1h"
     },
+    "displays": {
+      "type": "array",
+      "items": { "enum": ["flap", "dots"] },
+      "minItems": 1,
+      "uniqueItems": true,
+      "description": "Rattleboard 0.13.0+, for script plugins: [\"flap\", \"dots\"] draws pictures for flip-dot boards as well as characters; [\"dots\"] only makes sense on flip dots, so other boards leave it out. Left out, it's characters, which show on every board. Older versions ignore it."
+    },
     "newEachTime": {
       "type": "boolean",
       "description": "Rattleboard 0.10.7+, for script, json and command: run again as soon as the card has been shown, so it's different next time round (at most once a minute). Older versions ignore it."

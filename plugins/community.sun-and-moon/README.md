@@ -2,6 +2,8 @@
 
 Shows today's sunrise and sunset where you are, the moon's phase and how much of it is lit. The corner colour follows the moon: violet at new moon, blue for a crescent, green at a quarter, yellow when gibbous and white at full moon.
 
+On a flip-dot board (Rattleboard 0.13.0 or later) it draws the moon as it looks tonight, the other way up south of the equator.
+
 Settings:
 - Latitude and Longitude: where you are, in degrees (south and west are negative). The defaults are Melbourne.
 - Times: 12-hour or 24-hour.

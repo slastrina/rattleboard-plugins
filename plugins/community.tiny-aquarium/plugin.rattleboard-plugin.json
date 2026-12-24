@@ -4,6 +4,7 @@
   "name": "Tiny Aquarium",
   "description": "An offline aquarium with swimming fish, rising bubbles and a rare visitor.",
   "kind": "script",
+  "displays": ["flap", "dots"],
   "script": "script.js",
   "hosts": [],
   "every": "10s",

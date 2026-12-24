@@ -71,6 +71,7 @@ plugins/<id>/                       one folder per plugin; the folder name is th
   meta.json                         directory details: name, summary, author, tags, version, license
   README.md                         a longer description, shown in the app
   preview.json                      a sample card, shown in the app before you install
+  preview-dots.json                 its picture on a flip-dot board, for plugins that draw one
   script.js                         a script plugin's code (script plugins only)
 index.json                          the directory the apps read (generated: never edit it by hand)
 schema/                             JSON Schemas for the manifest and meta.json, for your editor

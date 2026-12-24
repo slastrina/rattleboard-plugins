@@ -2,6 +2,8 @@
 
 The number of days to go, drawn big in colour tiles, with what it counts to beside it and a bar along the bottom that fills, red to violet, as the day gets closer. On the day itself it interrupts once with a rainbow "is today!" card. Small boards (Compact) show it as text.
 
+On a flip-dot board (Rattleboard 0.13.0 or later) the hours, minutes and seconds to midnight tick down as well.
+
 Settings:
 - What it counts to: a short name, like Christmas or Launch day.
 - Date: the day.

@@ -4,6 +4,7 @@
   "name": "Rain Window",
   "description": "The next dry stretch and six hours of rain on a coloured forecast strip.",
   "kind": "script",
+  "displays": ["flap", "dots"],
   "script": "script.js",
   "hosts": [
     "api.open-meteo.com"

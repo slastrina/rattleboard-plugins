@@ -4,6 +4,7 @@
   "name": "Game of Life",
   "description": "Conway's Game of Life in colour tiles, a generation every 10 seconds, starting over when it settles (runs on your device)",
   "kind": "script",
+  "displays": ["flap", "dots"],
   "script": "script.js",
   "hosts": [],
   "every": "10s",

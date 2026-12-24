@@ -34,7 +34,7 @@ const RAW = "https://raw.githubusercontent.com/slastrina/rattleboard-plugins/mai
 const TREE = `${REPO}/tree/main`;
 
 const MANIFEST_FILE = "plugin.rattleboard-plugin.json";
-const ALLOWED_FILES = new Set([MANIFEST_FILE, "meta.json", "README.md", "preview.json"]);
+const ALLOWED_FILES = new Set([MANIFEST_FILE, "meta.json", "README.md", "preview.json", "preview-dots.json"]);
 const TAGS = ["news", "weather", "sport", "finance", "transport", "space", "calendar", "fun", "home", "tech", "other"];
 const KINDS = ["rss", "json", "ical", "text", "script"]; // the desktop also has "command": never in this repo
 const SETTING_TYPES = ["text", "number", "toggle", "select", "date", "time", "lines"];
@@ -43,10 +43,13 @@ const DAYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"];
 const MAX_MANIFEST = 64 * 1024;
 const MAX_README = 20 * 1024;
 const MAX_PREVIEW = 32 * 1024;
+const MAX_PREVIEW_DOTS = 200 * 1024;
 const MAX_SCRIPT = 64 * 1024;
 const MAX_HOSTS = 20;
 /** Script plugins need Rattleboard 0.8.0 or later. */
 const SCRIPT_APP = "0.8.0";
+/** Plugins only for flip-dot boards need Rattleboard 0.13.0 or later. */
+const DOTS_APP = "0.13.0";
 const SET_BY_YOU = "set by you";
 const OPS = ["==", "!=", ">", ">=", "<", "<=", "contains", "exists", "missing"];
 const FILTERS = ["upper", "lower", "trim", "num", "round", "default", "pad", "time", "mins"];
@@ -694,6 +697,37 @@ export function checkPreview(p) {
   if (p.characters.every((r) => r.every((c) => c === 0))) bad("the preview card is blank");
 }
 
+/** A manifest's "displays": what it's drawn for. Pictures come only from scripts. */
+export function checkDisplays(m) {
+  if (absent(m.displays)) return null;
+  const d = m.displays;
+  if (!Array.isArray(d) || !d.length || new Set(d).size !== d.length || !d.every((x) => x === "flap" || x === "dots")) throw new Error('displays must be ["flap"], ["dots"] or ["flap", "dots"]');
+  if (d.includes("dots") && m.kind !== "script") throw new Error('Only script plugins can draw dots; leave "displays" out and it shows as characters on every board');
+  return ["flap", "dots"].filter((x) => d.includes(x));
+}
+
+/** A flip-dot picture (see "Dots" in CONTRIBUTING.md), as the apps check it. */
+export function checkDots(d, what = "preview-dots.json") {
+  const bad = (m) => {
+    throw new Error(`${what}: ${m}`);
+  };
+  if (!isObj(d)) bad('must be {"width": 132, "height": 48, "frames": ["..."]}');
+  if (!Number.isInteger(d.width) || d.width < 1 || d.width > 240) bad("width must be 1 to 240");
+  if (!Number.isInteger(d.height) || d.height < 1 || d.height > 96) bad("height must be 1 to 96");
+  if (!Array.isArray(d.frames) || !d.frames.length || d.frames.length > 120) bad("frames must be a list of 1 to 120 frames");
+  if (!absent(d.fps) && !(typeof d.fps === "number" && d.fps >= 0.1 && d.fps <= 15)) bad("fps must be from 0.1 to 15");
+  for (const k of ["loop", "sync"]) if (!absent(d[k]) && typeof d[k] !== "boolean") bad(`${k} must be true or false`);
+  d.frames.forEach((f, i) => {
+    if (!isStr(f) || !/^[A-Za-z0-9+/]+={0,2}$/.test(f)) bad(`frame ${i + 1} isn't base64`);
+    let n = 0;
+    for (const b of Buffer.from(f, "base64")) {
+      if ((b & 15) > 8) bad(`frame ${i + 1} has an unknown colour`);
+      n += (b >> 4) + 1;
+    }
+    if (n !== d.width * d.height) bad(`frame ${i + 1} has ${n} dots, not ${d.width * d.height}`);
+  });
+}
+
 // ------------------------------------------------------------------ the folders
 
 function readJson(path, what) {
@@ -759,6 +793,25 @@ function checkFolder(folder) {
         errors.push(e.message);
       }
   }
+  // What it's drawn for, and a sample of its picture
+  let displays = null;
+  try {
+    displays = checkDisplays(readJson(join(dir, MANIFEST_FILE), MANIFEST_FILE));
+    if (displays && !displays.includes("flap") && meta && (absent(meta.minAppVersion) || semverCmp(meta.minAppVersion, DOTS_APP) < 0)) errors.push(`meta.json: minAppVersion must be "${DOTS_APP}" or later for a plugin only for flip dots`);
+  } catch (e) {
+    if (e.message.startsWith("displays") || e.message.startsWith("Only")) errors.push(`${MANIFEST_FILE}: ${e.message}`);
+  }
+  const hasDots = files.includes("preview-dots.json");
+  if (hasDots) {
+    if (!displays?.includes("dots")) errors.push('preview-dots.json is for plugins with "dots" in "displays"');
+    if (statSync(join(dir, "preview-dots.json")).size > MAX_PREVIEW_DOTS) errors.push("preview-dots.json must be at most 200 KB");
+    else
+      try {
+        checkDots(readJson(join(dir, "preview-dots.json"), "preview-dots.json"));
+      } catch (e) {
+        errors.push(e.message);
+      }
+  }
   if (errors.length) return { folder, errors };
   const base = `${RAW}/plugins/${folder}`;
   return {
@@ -782,6 +835,8 @@ function checkFolder(folder) {
       manifestUrl: `${base}/${MANIFEST_FILE}`,
       readmeUrl: hasReadme ? `${base}/README.md` : null,
       previewUrl: hasPreview ? `${base}/preview.json` : null,
+      ...(displays ? { displays } : {}),
+      ...(hasDots ? { previewDotsUrl: `${base}/preview-dots.json` } : {}),
       folderUrl: `${TREE}/plugins/${folder}`,
       updated: meta.updated,
     },

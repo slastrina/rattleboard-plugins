@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-02T00:00:00Z",
+  "generated": "2026-12-24T00:00:00Z",
   "repo": "https://github.com/slastrina/rattleboard-plugins",
   "plugins": [
     {
@@ -126,7 +126,7 @@
         "calendar",
         "fun"
       ],
-      "version": "1.0.0",
+      "version": "1.1.0",
       "license": "MIT",
       "homepage": null,
       "kind": "script",
@@ -159,8 +159,13 @@
       "manifestUrl": "https://raw.githubusercontent.com/slastrina/rattleboard-plugins/main/plugins/community.big-countdown/plugin.rattleboard-plugin.json",
       "readmeUrl": "https://raw.githubusercontent.com/slastrina/rattleboard-plugins/main/plugins/community.big-countdown/README.md",
       "previewUrl": "https://raw.githubusercontent.com/slastrina/rattleboard-plugins/main/plugins/community.big-countdown/preview.json",
+      "displays": [
+        "flap",
+        "dots"
+      ],
+      "previewDotsUrl": "https://raw.githubusercontent.com/slastrina/rattleboard-plugins/main/plugins/community.big-countdown/preview-dots.json",
       "folderUrl": "https://github.com/slastrina/rattleboard-plugins/tree/main/plugins/community.big-countdown",
-      "updated": "2026-10-19"
+      "updated": "2026-12-24"
     },
     {
       "id": "community.bin-night",
@@ -417,7 +422,7 @@
       "tags": [
         "fun"
       ],
-      "version": "1.0.0",
+      "version": "1.1.0",
       "license": "MIT",
       "homepage": "https://en.wikipedia.org/wiki/Conway%27s_Game_of_Life",
       "kind": "script",
@@ -435,8 +440,13 @@
       "manifestUrl": "https://raw.githubusercontent.com/slastrina/rattleboard-plugins/main/plugins/community.game-of-life/plugin.rattleboard-plugin.json",
       "readmeUrl": "https://raw.githubusercontent.com/slastrina/rattleboard-plugins/main/plugins/community.game-of-life/README.md",
       "previewUrl": "https://raw.githubusercontent.com/slastrina/rattleboard-plugins/main/plugins/community.game-of-life/preview.json",
+      "displays": [
+        "flap",
+        "dots"
+      ],
+      "previewDotsUrl": "https://raw.githubusercontent.com/slastrina/rattleboard-plugins/main/plugins/community.game-of-life/preview-dots.json",
       "folderUrl": "https://github.com/slastrina/rattleboard-plugins/tree/main/plugins/community.game-of-life",
-      "updated": "2026-10-22"
+      "updated": "2026-12-24"
     },
     {
       "id": "community.github-repo-stars",
@@ -790,7 +800,7 @@
       "tags": [
         "fun"
       ],
-      "version": "1.0.0",
+      "version": "1.1.0",
       "license": "MIT",
       "homepage": null,
       "kind": "script",
@@ -802,8 +812,13 @@
       "manifestUrl": "https://raw.githubusercontent.com/slastrina/rattleboard-plugins/main/plugins/community.pixel-art/plugin.rattleboard-plugin.json",
       "readmeUrl": "https://raw.githubusercontent.com/slastrina/rattleboard-plugins/main/plugins/community.pixel-art/README.md",
       "previewUrl": "https://raw.githubusercontent.com/slastrina/rattleboard-plugins/main/plugins/community.pixel-art/preview.json",
+      "displays": [
+        "flap",
+        "dots"
+      ],
+      "previewDotsUrl": "https://raw.githubusercontent.com/slastrina/rattleboard-plugins/main/plugins/community.pixel-art/preview-dots.json",
       "folderUrl": "https://github.com/slastrina/rattleboard-plugins/tree/main/plugins/community.pixel-art",
-      "updated": "2026-10-22"
+      "updated": "2026-12-24"
     },
     {
       "id": "community.planes-near-airport",
@@ -989,7 +1004,7 @@
       "tags": [
         "weather"
       ],
-      "version": "1.0.0",
+      "version": "1.1.0",
       "license": "MIT",
       "homepage": "https://open-meteo.com/en/docs",
       "kind": "script",
@@ -1014,8 +1029,13 @@
       "manifestUrl": "https://raw.githubusercontent.com/slastrina/rattleboard-plugins/main/plugins/community.rain-window/plugin.rattleboard-plugin.json",
       "readmeUrl": "https://raw.githubusercontent.com/slastrina/rattleboard-plugins/main/plugins/community.rain-window/README.md",
       "previewUrl": "https://raw.githubusercontent.com/slastrina/rattleboard-plugins/main/plugins/community.rain-window/preview.json",
+      "displays": [
+        "flap",
+        "dots"
+      ],
+      "previewDotsUrl": "https://raw.githubusercontent.com/slastrina/rattleboard-plugins/main/plugins/community.rain-window/preview-dots.json",
       "folderUrl": "https://github.com/slastrina/rattleboard-plugins/tree/main/plugins/community.rain-window",
-      "updated": "2026-11-27"
+      "updated": "2026-12-24"
     },
     {
       "id": "community.release-radar",
@@ -1067,7 +1087,7 @@
       "tags": [
         "fun"
       ],
-      "version": "1.0.0",
+      "version": "1.1.0",
       "license": "MIT",
       "homepage": null,
       "kind": "script",
@@ -1090,8 +1110,13 @@
       "manifestUrl": "https://raw.githubusercontent.com/slastrina/rattleboard-plugins/main/plugins/community.snake/plugin.rattleboard-plugin.json",
       "readmeUrl": "https://raw.githubusercontent.com/slastrina/rattleboard-plugins/main/plugins/community.snake/README.md",
       "previewUrl": "https://raw.githubusercontent.com/slastrina/rattleboard-plugins/main/plugins/community.snake/preview.json",
+      "displays": [
+        "flap",
+        "dots"
+      ],
+      "previewDotsUrl": "https://raw.githubusercontent.com/slastrina/rattleboard-plugins/main/plugins/community.snake/preview-dots.json",
       "folderUrl": "https://github.com/slastrina/rattleboard-plugins/tree/main/plugins/community.snake",
-      "updated": "2026-10-22"
+      "updated": "2026-12-24"
     },
     {
       "id": "community.sun-and-moon",
@@ -1105,7 +1130,7 @@
         "space",
         "weather"
       ],
-      "version": "1.0.0",
+      "version": "1.1.0",
       "license": "MIT",
       "homepage": null,
       "kind": "script",
@@ -1133,8 +1158,13 @@
       "manifestUrl": "https://raw.githubusercontent.com/slastrina/rattleboard-plugins/main/plugins/community.sun-and-moon/plugin.rattleboard-plugin.json",
       "readmeUrl": "https://raw.githubusercontent.com/slastrina/rattleboard-plugins/main/plugins/community.sun-and-moon/README.md",
       "previewUrl": "https://raw.githubusercontent.com/slastrina/rattleboard-plugins/main/plugins/community.sun-and-moon/preview.json",
+      "displays": [
+        "flap",
+        "dots"
+      ],
+      "previewDotsUrl": "https://raw.githubusercontent.com/slastrina/rattleboard-plugins/main/plugins/community.sun-and-moon/preview-dots.json",
       "folderUrl": "https://github.com/slastrina/rattleboard-plugins/tree/main/plugins/community.sun-and-moon",
-      "updated": "2026-10-19"
+      "updated": "2026-12-24"
     },
     {
       "id": "community.sunrise-sunset",
@@ -1192,7 +1222,7 @@
       "tags": [
         "fun"
       ],
-      "version": "1.0.0",
+      "version": "1.1.0",
       "license": "MIT",
       "homepage": null,
       "kind": "script",
@@ -1210,8 +1240,13 @@
       "manifestUrl": "https://raw.githubusercontent.com/slastrina/rattleboard-plugins/main/plugins/community.tiny-aquarium/plugin.rattleboard-plugin.json",
       "readmeUrl": "https://raw.githubusercontent.com/slastrina/rattleboard-plugins/main/plugins/community.tiny-aquarium/README.md",
       "previewUrl": "https://raw.githubusercontent.com/slastrina/rattleboard-plugins/main/plugins/community.tiny-aquarium/preview.json",
+      "displays": [
+        "flap",
+        "dots"
+      ],
+      "previewDotsUrl": "https://raw.githubusercontent.com/slastrina/rattleboard-plugins/main/plugins/community.tiny-aquarium/preview-dots.json",
       "folderUrl": "https://github.com/slastrina/rattleboard-plugins/tree/main/plugins/community.tiny-aquarium",
-      "updated": "2026-11-27"
+      "updated": "2026-12-24"
     },
     {
       "id": "community.trivia",
