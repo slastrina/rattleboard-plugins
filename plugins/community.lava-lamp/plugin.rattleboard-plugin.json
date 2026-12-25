@@ -1,0 +1,41 @@
+{
+  "format": 1,
+  "id": "community.lava-lamp",
+  "name": "Lava lamp",
+  "description": "Slow blobs that drift, merge and part, in the colour you choose (runs on your device)",
+  "kind": "script",
+  "displays": [
+    "flap",
+    "dots"
+  ],
+  "script": "script.js",
+  "hosts": [],
+  "every": "1m",
+  "dwell": "1m",
+  "settings": [
+    {
+      "key": "colour",
+      "label": "Colour",
+      "type": "select",
+      "default": "red",
+      "options": [
+        {
+          "value": "red",
+          "label": "Red"
+        },
+        {
+          "value": "blue",
+          "label": "Blue"
+        },
+        {
+          "value": "green",
+          "label": "Green"
+        },
+        {
+          "value": "violet",
+          "label": "Violet"
+        }
+      ]
+    }
+  ]
+}

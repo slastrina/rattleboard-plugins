@@ -1,0 +1,57 @@
+{
+  "format": 1,
+  "id": "community.paddle-clock",
+  "name": "Paddle clock",
+  "description": "Two paddles, one ball, and a score that is always the time (runs on your device)",
+  "kind": "script",
+  "displays": [
+    "flap",
+    "dots"
+  ],
+  "script": "script.js",
+  "hosts": [],
+  "every": "10s",
+  "dwell": "1m",
+  "settings": [
+    {
+      "key": "hours",
+      "label": "Hours",
+      "type": "select",
+      "default": "12",
+      "options": [
+        {
+          "value": "12",
+          "label": "12-hour"
+        },
+        {
+          "value": "24",
+          "label": "24-hour"
+        }
+      ]
+    },
+    {
+      "key": "colour",
+      "label": "Colour",
+      "type": "select",
+      "default": "white",
+      "options": [
+        {
+          "value": "white",
+          "label": "White"
+        },
+        {
+          "value": "green",
+          "label": "Green"
+        },
+        {
+          "value": "yellow",
+          "label": "Yellow"
+        },
+        {
+          "value": "blue",
+          "label": "Blue"
+        }
+      ]
+    }
+  ]
+}

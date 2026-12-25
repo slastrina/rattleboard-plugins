@@ -36,6 +36,14 @@ A plugin is one small JSON file that adds a **source** to your board's rotation:
 | [Pixel art](plugins/community.pixel-art) | Little pictures in colour tiles, a different one each time (script) | No |
 | [Snake](plugins/community.snake) | A game of Snake that plays itself in colour tiles (script) | No |
 | [Game of Life](plugins/community.game-of-life) | Conway's Game of Life, coloured by age (script) | No |
+| [Fireworks](plugins/community.fireworks) | Rockets and bursts of colour over a skyline, a new show every time (script) | No |
+| [Lava lamp](plugins/community.lava-lamp) | Slow blobs that drift, merge and part, in the colour you choose (script) | No |
+| [Bouncing message](plugins/community.bouncing-message) | Your words bounce around the board, changing colour at every edge (script) | No |
+| [Falling blocks](plugins/community.falling-blocks) | A block-stacking game that plays itself and counts its lines (script) | No |
+| [Paddle clock](plugins/community.paddle-clock) | Two paddles, one ball, and a score that is always the time (script) | No |
+| [Code rain](plugins/community.code-rain) | Glowing characters falling down a dark screen (script) | No |
+| [Warp speed](plugins/community.warp-speed) | Stars streaming past as you fly through space (script) | No |
+| [Maze](plugins/community.maze) | A new maze to solve by eye, then the way through (script) | No |
 
 | [AFL Matchday](plugins/community.afl-matchday) | A team's next AFL fixture and match-day scores (Squiggle) | No |
 | [Rain Window](plugins/community.rain-window) | The next dry stretch and an hourly rain strip (Open-Meteo, script) | No |

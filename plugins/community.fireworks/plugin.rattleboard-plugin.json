@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "id": "community.fireworks",
+  "name": "Fireworks",
+  "description": "Rockets and bursts of colour over a skyline, a new show every time (runs on your device)",
+  "kind": "script",
+  "displays": [
+    "flap",
+    "dots"
+  ],
+  "script": "script.js",
+  "hosts": [],
+  "every": "1h",
+  "dwell": "20s",
+  "newEachTime": true
+}

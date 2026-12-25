@@ -1,0 +1,23 @@
+{
+  "format": 1,
+  "id": "community.bouncing-message",
+  "name": "Bouncing message",
+  "description": "Your words bounce around the board, changing colour at every edge (runs on your device)",
+  "kind": "script",
+  "displays": [
+    "flap",
+    "dots"
+  ],
+  "script": "script.js",
+  "hosts": [],
+  "every": "1m",
+  "dwell": "1m",
+  "settings": [
+    {
+      "key": "text",
+      "label": "Message",
+      "type": "text",
+      "default": "HELLO"
+    }
+  ]
+}

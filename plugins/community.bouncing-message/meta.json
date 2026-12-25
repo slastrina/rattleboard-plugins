@@ -1,0 +1,16 @@
+{
+  "name": "Bouncing message",
+  "summary": "Your words bounce around the board, changing colour at every edge.",
+  "author": {
+    "name": "Samuel Lastrina",
+    "github": "slastrina"
+  },
+  "tags": [
+    "fun"
+  ],
+  "version": "1.0.0",
+  "license": "MIT",
+  "needsSecrets": false,
+  "minAppVersion": "0.8.0",
+  "updated": "2026-12-25"
+}

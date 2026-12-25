@@ -1,0 +1,16 @@
+{
+  "name": "Maze",
+  "summary": "A new maze to solve by eye, then the way through.",
+  "author": {
+    "name": "Samuel Lastrina",
+    "github": "slastrina"
+  },
+  "tags": [
+    "fun"
+  ],
+  "version": "1.0.0",
+  "license": "MIT",
+  "needsSecrets": false,
+  "minAppVersion": "0.8.0",
+  "updated": "2026-12-25"
+}

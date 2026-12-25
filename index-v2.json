@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-24T00:00:00Z",
+  "generated": "2026-12-25T00:00:00Z",
   "repo": "https://github.com/slastrina/rattleboard-plugins",
   "plugins": [
     {
@@ -250,6 +250,81 @@
       "updated": "2026-10-19"
     },
     {
+      "id": "community.bouncing-message",
+      "name": "Bouncing message",
+      "summary": "Your words bounce around the board, changing colour at every edge.",
+      "author": {
+        "name": "Samuel Lastrina",
+        "github": "slastrina"
+      },
+      "tags": [
+        "fun"
+      ],
+      "version": "1.0.0",
+      "license": "MIT",
+      "homepage": null,
+      "kind": "script",
+      "needsSecrets": false,
+      "minAppVersion": "0.8.0",
+      "settings": [
+        {
+          "key": "text",
+          "label": "Message",
+          "type": "text"
+        }
+      ],
+      "secrets": [],
+      "hosts": [],
+      "manifestUrl": "https://raw.githubusercontent.com/slastrina/rattleboard-plugins/main/plugins/community.bouncing-message/plugin.rattleboard-plugin.json",
+      "readmeUrl": "https://raw.githubusercontent.com/slastrina/rattleboard-plugins/main/plugins/community.bouncing-message/README.md",
+      "previewUrl": "https://raw.githubusercontent.com/slastrina/rattleboard-plugins/main/plugins/community.bouncing-message/preview.json",
+      "displays": [
+        "flap",
+        "dots"
+      ],
+      "previewDotsUrl": "https://raw.githubusercontent.com/slastrina/rattleboard-plugins/main/plugins/community.bouncing-message/preview-dots.json",
+      "folderUrl": "https://github.com/slastrina/rattleboard-plugins/tree/main/plugins/community.bouncing-message",
+      "updated": "2026-12-25"
+    },
+    {
+      "id": "community.code-rain",
+      "name": "Code rain",
+      "summary": "Glowing characters falling down a dark screen.",
+      "author": {
+        "name": "Samuel Lastrina",
+        "github": "slastrina"
+      },
+      "tags": [
+        "fun",
+        "tech"
+      ],
+      "version": "1.0.0",
+      "license": "MIT",
+      "homepage": null,
+      "kind": "script",
+      "needsSecrets": false,
+      "minAppVersion": "0.10.7",
+      "settings": [
+        {
+          "key": "colour",
+          "label": "Colour",
+          "type": "select"
+        }
+      ],
+      "secrets": [],
+      "hosts": [],
+      "manifestUrl": "https://raw.githubusercontent.com/slastrina/rattleboard-plugins/main/plugins/community.code-rain/plugin.rattleboard-plugin.json",
+      "readmeUrl": "https://raw.githubusercontent.com/slastrina/rattleboard-plugins/main/plugins/community.code-rain/README.md",
+      "previewUrl": "https://raw.githubusercontent.com/slastrina/rattleboard-plugins/main/plugins/community.code-rain/preview.json",
+      "displays": [
+        "flap",
+        "dots"
+      ],
+      "previewDotsUrl": "https://raw.githubusercontent.com/slastrina/rattleboard-plugins/main/plugins/community.code-rain/preview-dots.json",
+      "folderUrl": "https://github.com/slastrina/rattleboard-plugins/tree/main/plugins/community.code-rain",
+      "updated": "2026-12-25"
+    },
+    {
       "id": "community.dad-joke",
       "name": "Dad joke",
       "summary": "A new dad joke every time it comes round, never one it told recently.",
@@ -378,6 +453,68 @@
       "previewUrl": "https://raw.githubusercontent.com/slastrina/rattleboard-plugins/main/plugins/community.exchange-rate/preview.json",
       "folderUrl": "https://github.com/slastrina/rattleboard-plugins/tree/main/plugins/community.exchange-rate",
       "updated": "2026-10-19"
+    },
+    {
+      "id": "community.falling-blocks",
+      "name": "Falling blocks",
+      "summary": "A block-stacking game that plays itself and counts its lines.",
+      "author": {
+        "name": "Samuel Lastrina",
+        "github": "slastrina"
+      },
+      "tags": [
+        "fun"
+      ],
+      "version": "1.0.0",
+      "license": "MIT",
+      "homepage": null,
+      "kind": "script",
+      "needsSecrets": false,
+      "minAppVersion": "0.8.0",
+      "settings": [],
+      "secrets": [],
+      "hosts": [],
+      "manifestUrl": "https://raw.githubusercontent.com/slastrina/rattleboard-plugins/main/plugins/community.falling-blocks/plugin.rattleboard-plugin.json",
+      "readmeUrl": "https://raw.githubusercontent.com/slastrina/rattleboard-plugins/main/plugins/community.falling-blocks/README.md",
+      "previewUrl": "https://raw.githubusercontent.com/slastrina/rattleboard-plugins/main/plugins/community.falling-blocks/preview.json",
+      "displays": [
+        "flap",
+        "dots"
+      ],
+      "previewDotsUrl": "https://raw.githubusercontent.com/slastrina/rattleboard-plugins/main/plugins/community.falling-blocks/preview-dots.json",
+      "folderUrl": "https://github.com/slastrina/rattleboard-plugins/tree/main/plugins/community.falling-blocks",
+      "updated": "2026-12-25"
+    },
+    {
+      "id": "community.fireworks",
+      "name": "Fireworks",
+      "summary": "Rockets and bursts of colour over a skyline, a new show every time.",
+      "author": {
+        "name": "Samuel Lastrina",
+        "github": "slastrina"
+      },
+      "tags": [
+        "fun"
+      ],
+      "version": "1.0.0",
+      "license": "MIT",
+      "homepage": null,
+      "kind": "script",
+      "needsSecrets": false,
+      "minAppVersion": "0.10.7",
+      "settings": [],
+      "secrets": [],
+      "hosts": [],
+      "manifestUrl": "https://raw.githubusercontent.com/slastrina/rattleboard-plugins/main/plugins/community.fireworks/plugin.rattleboard-plugin.json",
+      "readmeUrl": "https://raw.githubusercontent.com/slastrina/rattleboard-plugins/main/plugins/community.fireworks/README.md",
+      "previewUrl": "https://raw.githubusercontent.com/slastrina/rattleboard-plugins/main/plugins/community.fireworks/preview.json",
+      "displays": [
+        "flap",
+        "dots"
+      ],
+      "previewDotsUrl": "https://raw.githubusercontent.com/slastrina/rattleboard-plugins/main/plugins/community.fireworks/preview-dots.json",
+      "folderUrl": "https://github.com/slastrina/rattleboard-plugins/tree/main/plugins/community.fireworks",
+      "updated": "2026-12-25"
     },
     {
       "id": "community.fortune",
@@ -618,6 +755,44 @@
       "updated": "2026-11-27"
     },
     {
+      "id": "community.lava-lamp",
+      "name": "Lava lamp",
+      "summary": "Slow blobs that drift, merge and part, in the colour you choose.",
+      "author": {
+        "name": "Samuel Lastrina",
+        "github": "slastrina"
+      },
+      "tags": [
+        "fun",
+        "home"
+      ],
+      "version": "1.0.0",
+      "license": "MIT",
+      "homepage": null,
+      "kind": "script",
+      "needsSecrets": false,
+      "minAppVersion": "0.8.0",
+      "settings": [
+        {
+          "key": "colour",
+          "label": "Colour",
+          "type": "select"
+        }
+      ],
+      "secrets": [],
+      "hosts": [],
+      "manifestUrl": "https://raw.githubusercontent.com/slastrina/rattleboard-plugins/main/plugins/community.lava-lamp/plugin.rattleboard-plugin.json",
+      "readmeUrl": "https://raw.githubusercontent.com/slastrina/rattleboard-plugins/main/plugins/community.lava-lamp/README.md",
+      "previewUrl": "https://raw.githubusercontent.com/slastrina/rattleboard-plugins/main/plugins/community.lava-lamp/preview.json",
+      "displays": [
+        "flap",
+        "dots"
+      ],
+      "previewDotsUrl": "https://raw.githubusercontent.com/slastrina/rattleboard-plugins/main/plugins/community.lava-lamp/preview-dots.json",
+      "folderUrl": "https://github.com/slastrina/rattleboard-plugins/tree/main/plugins/community.lava-lamp",
+      "updated": "2026-12-25"
+    },
+    {
       "id": "community.london-arrivals",
       "name": "London arrivals",
       "summary": "Next Tube, bus, DLR or Overground arrivals at a TfL stop, coloured by line status.",
@@ -660,6 +835,37 @@
       "previewUrl": "https://raw.githubusercontent.com/slastrina/rattleboard-plugins/main/plugins/community.london-arrivals/preview.json",
       "folderUrl": "https://github.com/slastrina/rattleboard-plugins/tree/main/plugins/community.london-arrivals",
       "updated": "2026-10-19"
+    },
+    {
+      "id": "community.maze",
+      "name": "Maze",
+      "summary": "A new maze to solve by eye, then the way through.",
+      "author": {
+        "name": "Samuel Lastrina",
+        "github": "slastrina"
+      },
+      "tags": [
+        "fun"
+      ],
+      "version": "1.0.0",
+      "license": "MIT",
+      "homepage": null,
+      "kind": "script",
+      "needsSecrets": false,
+      "minAppVersion": "0.8.0",
+      "settings": [],
+      "secrets": [],
+      "hosts": [],
+      "manifestUrl": "https://raw.githubusercontent.com/slastrina/rattleboard-plugins/main/plugins/community.maze/plugin.rattleboard-plugin.json",
+      "readmeUrl": "https://raw.githubusercontent.com/slastrina/rattleboard-plugins/main/plugins/community.maze/README.md",
+      "previewUrl": "https://raw.githubusercontent.com/slastrina/rattleboard-plugins/main/plugins/community.maze/preview.json",
+      "displays": [
+        "flap",
+        "dots"
+      ],
+      "previewDotsUrl": "https://raw.githubusercontent.com/slastrina/rattleboard-plugins/main/plugins/community.maze/preview-dots.json",
+      "folderUrl": "https://github.com/slastrina/rattleboard-plugins/tree/main/plugins/community.maze",
+      "updated": "2026-12-25"
     },
     {
       "id": "community.melbourne-tram-board",
@@ -788,6 +994,49 @@
       "previewUrl": "https://raw.githubusercontent.com/slastrina/rattleboard-plugins/main/plugins/community.on-this-day/preview.json",
       "folderUrl": "https://github.com/slastrina/rattleboard-plugins/tree/main/plugins/community.on-this-day",
       "updated": "2026-10-19"
+    },
+    {
+      "id": "community.paddle-clock",
+      "name": "Paddle clock",
+      "summary": "Two paddles, one ball, and a score that is always the time.",
+      "author": {
+        "name": "Samuel Lastrina",
+        "github": "slastrina"
+      },
+      "tags": [
+        "fun",
+        "home"
+      ],
+      "version": "1.0.0",
+      "license": "MIT",
+      "homepage": null,
+      "kind": "script",
+      "needsSecrets": false,
+      "minAppVersion": "0.8.0",
+      "settings": [
+        {
+          "key": "hours",
+          "label": "Hours",
+          "type": "select"
+        },
+        {
+          "key": "colour",
+          "label": "Colour",
+          "type": "select"
+        }
+      ],
+      "secrets": [],
+      "hosts": [],
+      "manifestUrl": "https://raw.githubusercontent.com/slastrina/rattleboard-plugins/main/plugins/community.paddle-clock/plugin.rattleboard-plugin.json",
+      "readmeUrl": "https://raw.githubusercontent.com/slastrina/rattleboard-plugins/main/plugins/community.paddle-clock/README.md",
+      "previewUrl": "https://raw.githubusercontent.com/slastrina/rattleboard-plugins/main/plugins/community.paddle-clock/preview.json",
+      "displays": [
+        "flap",
+        "dots"
+      ],
+      "previewDotsUrl": "https://raw.githubusercontent.com/slastrina/rattleboard-plugins/main/plugins/community.paddle-clock/preview-dots.json",
+      "folderUrl": "https://github.com/slastrina/rattleboard-plugins/tree/main/plugins/community.paddle-clock",
+      "updated": "2026-12-25"
     },
     {
       "id": "community.pixel-art",
@@ -1314,6 +1563,38 @@
       "previewUrl": "https://raw.githubusercontent.com/slastrina/rattleboard-plugins/main/plugins/community.useless-fact/preview.json",
       "folderUrl": "https://github.com/slastrina/rattleboard-plugins/tree/main/plugins/community.useless-fact",
       "updated": "2026-10-22"
+    },
+    {
+      "id": "community.warp-speed",
+      "name": "Warp speed",
+      "summary": "Stars streaming past as you fly through space.",
+      "author": {
+        "name": "Samuel Lastrina",
+        "github": "slastrina"
+      },
+      "tags": [
+        "fun",
+        "space"
+      ],
+      "version": "1.0.0",
+      "license": "MIT",
+      "homepage": null,
+      "kind": "script",
+      "needsSecrets": false,
+      "minAppVersion": "0.10.7",
+      "settings": [],
+      "secrets": [],
+      "hosts": [],
+      "manifestUrl": "https://raw.githubusercontent.com/slastrina/rattleboard-plugins/main/plugins/community.warp-speed/plugin.rattleboard-plugin.json",
+      "readmeUrl": "https://raw.githubusercontent.com/slastrina/rattleboard-plugins/main/plugins/community.warp-speed/README.md",
+      "previewUrl": "https://raw.githubusercontent.com/slastrina/rattleboard-plugins/main/plugins/community.warp-speed/preview.json",
+      "displays": [
+        "flap",
+        "dots"
+      ],
+      "previewDotsUrl": "https://raw.githubusercontent.com/slastrina/rattleboard-plugins/main/plugins/community.warp-speed/preview-dots.json",
+      "folderUrl": "https://github.com/slastrina/rattleboard-plugins/tree/main/plugins/community.warp-speed",
+      "updated": "2026-12-25"
     },
     {
       "id": "community.word-scramble",

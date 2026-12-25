@@ -1,0 +1,15 @@
+{
+  "format": 1,
+  "id": "community.maze",
+  "name": "Maze",
+  "description": "A new maze to solve by eye, then the way through (runs on your device)",
+  "kind": "script",
+  "displays": [
+    "flap",
+    "dots"
+  ],
+  "script": "script.js",
+  "hosts": [],
+  "every": "20s",
+  "dwell": "40s"
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Warp speed",
+  "summary": "Stars streaming past as you fly through space.",
+  "author": {
+    "name": "Samuel Lastrina",
+    "github": "slastrina"
+  },
+  "tags": [
+    "fun",
+    "space"
+  ],
+  "version": "1.0.0",
+  "license": "MIT",
+  "needsSecrets": false,
+  "minAppVersion": "0.10.7",
+  "updated": "2026-12-25"
+}

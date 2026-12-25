@@ -1,0 +1,15 @@
+{
+  "format": 1,
+  "id": "community.falling-blocks",
+  "name": "Falling blocks",
+  "description": "A block-stacking game that plays itself and counts its lines (runs on your device)",
+  "kind": "script",
+  "displays": [
+    "flap",
+    "dots"
+  ],
+  "script": "script.js",
+  "hosts": [],
+  "every": "10s",
+  "dwell": "1m"
+}

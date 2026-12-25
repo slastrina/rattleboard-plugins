@@ -1,0 +1,17 @@
+{
+  "name": "Lava lamp",
+  "summary": "Slow blobs that drift, merge and part, in the colour you choose.",
+  "author": {
+    "name": "Samuel Lastrina",
+    "github": "slastrina"
+  },
+  "tags": [
+    "fun",
+    "home"
+  ],
+  "version": "1.0.0",
+  "license": "MIT",
+  "needsSecrets": false,
+  "minAppVersion": "0.8.0",
+  "updated": "2026-12-25"
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Code rain",
+  "summary": "Glowing characters falling down a dark screen.",
+  "author": {
+    "name": "Samuel Lastrina",
+    "github": "slastrina"
+  },
+  "tags": [
+    "fun",
+    "tech"
+  ],
+  "version": "1.0.0",
+  "license": "MIT",
+  "needsSecrets": false,
+  "minAppVersion": "0.10.7",
+  "updated": "2026-12-25"
+}

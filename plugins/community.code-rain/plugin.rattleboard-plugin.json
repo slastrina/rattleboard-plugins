@@ -1,0 +1,42 @@
+{
+  "format": 1,
+  "id": "community.code-rain",
+  "name": "Code rain",
+  "description": "Glowing characters falling down a dark screen (runs on your device)",
+  "kind": "script",
+  "displays": [
+    "flap",
+    "dots"
+  ],
+  "script": "script.js",
+  "hosts": [],
+  "every": "1h",
+  "dwell": "30s",
+  "newEachTime": true,
+  "settings": [
+    {
+      "key": "colour",
+      "label": "Colour",
+      "type": "select",
+      "default": "green",
+      "options": [
+        {
+          "value": "green",
+          "label": "Green"
+        },
+        {
+          "value": "blue",
+          "label": "Blue"
+        },
+        {
+          "value": "red",
+          "label": "Red"
+        },
+        {
+          "value": "violet",
+          "label": "Violet"
+        }
+      ]
+    }
+  ]
+}
